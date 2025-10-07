@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoorFit Gym</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 font-sans">
+  <header class="bg-gray-800 text-white p-4 sticky top-0 z-50">
+    <nav class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">NoorFit</h1>
+      <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+      <ul id="nav-menu" class="hidden md:flex md:space-x-4 flex-col md:flex-row absolute md:static top-16 left-0 w-full md:w-auto bg-gray-800 md:bg-transparent p-4 md:p-0">
+        <li><a href="./index.html" class="hover:text-green-300 block py-2 md:py-0">Home</a></li>
+        <li><a href="./protain.html" class="hover:text-green-300 block py-2 md:py-0">Sport Goods</a></li>
+        <li><a href="./tereners.html" class="hover:text-green-300 block py-2 md:py-0">Trainers</a></li>
+        <li><a href="./calendar.html" class="hover:text-green-300 block py-2 md:py-0">Calendar</a></li>
+        <li><a href="./client.html" class="hover:text-green-300 block py-2 md:py-0">Client</a></li>
+        <li><a href="./trainer-login.html" class="hover:text-green-300 block py-2 md:py-0">Coach</a></li>
+        <li><a href="./chat.html" class="hover:text-green-300 block py-2 md:py-0">Chat</a></li>
+        <li><a href="./video.html" class="hover:text-green-300 block py-2 md:py-0">Online Videos</a></li>
+        <li><a href="./user-login.html" class="hover:text-green-300 block py-2 md:py-0">User Login</a></li>
+        <li><a href="./trainer-login.html" class="hover:text-green-300 block py-2 md:py-0">Trainer Login</a></li>
+        <li><a href="./user-register.html" class="hover:text-green-300 block py-2 md:py-0">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="flex flex-col text-white py-10 md:py-20 text-center items-center justify-center bg-[url('7pu6t68azafvzg0szdy5kg7cqvdlgnhz.jpg')] bg-cover bg-center h-[400px] sm:h-[500px] md:h-[550px]">
+    <h2 class="text-3xl sm:text-4xl md:text-6xl font-bold mb-4">Welcome to NoorFit</h2>
+    <p class="text-xl sm:text-2xl md:text-4xl mb-6 px-4">Transform your fitness journey with expert trainers.</p>
+    <a href="./user-register.html" class="bg-white text-sky-950 px-4 py-2 sm:px-6 sm:py-3 rounded hover:bg-gray-200 text-sm sm:text-base">Get Started</a>
+  </section>
+
+  <section class="container mx-auto py-10 md:py-20">
+    <h3 class="text-2xl md:text-3xl font-bold mb-6 text-center text-white">Our Gym</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <img class="w-full h-auto object-cover rounded" src="./photo_2025-09-19_16-54-54.jpg" alt="Gym photo">
+      <img class="w-full h-auto object-cover rounded" src="./373746972.jpg" alt="Gym photo">
+      <img class="w-full h-auto object-cover rounded" src="./photo_2025-09-19_16-58-13.jpg" alt="Gym photo">
+      <img class="w-full h-auto object-cover rounded" src="./photo_2025-09-19_16-58-20.jpg" alt="Gym photo">
+      <img class="w-full h-auto object-cover rounded" src="./photo_2025-09-19_16-58-31.jpg" alt="Gym photo">
+      <img class="w-full h-auto object-cover rounded" src="./nkgsc-fitness-0036-hor-clsc.jpg" alt="Gym photo">
+    </div>
+  </section>
+
+  <section class="container mx-auto py-10">
+    <h3 class="text-2xl md:text-3xl font-bold mb-6 text-center text-white">Our Trainers</h3>
+    <div class="mb-4 flex flex-col sm:flex-row justify-center gap-2">
+      <input id="search-input" type="text" placeholder="Search by name or specialty" class="p-2 border rounded w-full sm:w-1/2">
+      <select id="filter-specialty" class="p-2 border rounded w-full sm:w-auto mt-2 sm:mt-0">
+        <option value="">All Specialties</option>
+      </select>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="trainers-list"></div>
+    <p id="loading" class="text-center text-white">Loading trainers...</p>
+  </section>
+
+  <footer class="bg-gray-800 text-white p-4 text-center">
+    <p>&copy; 2025 NoorFit. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const trainers = [
+      {name: "Alex Doe", specialty: "Strength Training", bio: "Certified trainer with 5+ years in weightlifting.", img: "./c13a01dc-4c81-4985-a67d-b49e519b1a7e.png"},
+      {name: "Jamie Lee", specialty: "Yoga", bio: "Yoga expert focusing on mindfulness and flexibility.", img: "./i.jpg"},
+      {name: "Hussein FHT", specialty: "Body Builder", bio: "Body builder expert focusing on mindfulness and flexibility.", img: "./9c96b83bbe3b84ae73fc1623e7901a8b.jpg"},
+      {name: "Sam Sulek", specialty: "Body Builder", bio: "Body builder expert focusing on strength and size.", img: "./maxresdefault.jpg"},
+      {name: "Arnold Schvezrd", specialty: "Body Builder", bio: "Legendary bodybuilder with decades of experience.", img: "./921cc5c392eb34d1023390589f65b66a.jpg"},
+      {name: "Axad Xudoyarov", specialty: "Body Builder", bio: "Body builder expert focusing on endurance and flexibility.", img: "./d3f64d4da43d80be0170a3454f976beb.jpg"},
+      {id: 7, name: "Weslay Visars", specialty: "Body Builder", bio: "Body builder expert focusing on mindfulness and flexibility.", img: "./22025191653c.jpg"},
+      {id: 8, name: "Hady Choopan", specialty: "Body Builder", bio: "Body builder expert focusing on mindfulness and flexibility.", img: "./hqdefault.jpg"},
+      {id: 9, name: "Kevin Revlon", specialty: "Body Builder", bio: "Body builder expert focusing on mindfulness and flexibility.", img: "./maxresdefault (1).jpg"},
+      {id: 10, name: "Dorian Yates", specialty: "Body Builder", bio: "Body builder expert focusing on mindfulness and flexibility.", img: "./Dorian-Yates1_large.jpeg"},
+      {id: 11, name: "Rony Coleman", specialty: "Body Builder", bio: "Body builder expert focusing on mindfulness and flexibility.", img: "./maxresdefault (2).jpg"},
+      {id: 10, name: "Marcus Ruhl", specialty: "Body Builder", bio: "Body builder expert focusing on mindfulness and flexibility.", img: "./scale_1200.jpg"},
+      {id: 10, name: "Samson Dauda", specialty: "Body Builder", bio: "Body builder expert focusing on mindfulness and flexibility.", img: "./Sam-Dauda.png"},
+      {id: 10, name: "Derek Lunsford", specialty: "Body Builder", bio: "Body builder expert focusing on mindfulness and flexibility.", img: "./Derek.png"},
+      {id: 10, name: "Andrew Jacked", specialty: "Body Builder", bio: "Body builder expert focusing on mindfulness and flexibility.", img: "./Andrew-Jack.png"},
+    ];
+
+    const list = document.getElementById("trainers-list");
+    const searchInput = document.getElementById("search-input");
+    const filterSpecialty = document.getElementById("filter-specialty");
+    const loading = document.getElementById("loading");
+    const menuToggle = document.getElementById("menu-toggle");
+    const navMenu = document.getElementById("nav-menu");
+
+    menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("hidden");
+    });
+
+    const specialties = [...new Set(trainers.map(t => t.specialty))];
+    specialties.forEach(spec => {
+      const opt = document.createElement("option");
+      opt.value = spec;
+      opt.textContent = spec;
+      filterSpecialty.appendChild(opt);
+    });
+
+    function renderTrainers(data) {
+      list.innerHTML = "";
+      if (data.length === 0) {
+        list.innerHTML = `<p class="text-center col-span-1 sm:col-span-2 lg:col-span-3 text-white">No trainers found.</p>`;
+        return;
+      }
+      data.forEach(t => {
+        const card = document.createElement("div");
+        card.className = "bg-white p-4 rounded shadow hover:scale-105 transition";
+        card.innerHTML = `
+          <img class="rounded-full w-16 h-16 sm:w-20 sm:h-20 mb-2 mx-auto" src="${t.img}" alt="${t.name}">
+          <h4 class="text-lg sm:text-xl font-bold text-center">${t.name}</h4>
+          <p class="text-gray-600 text-center">${t.specialty}</p>
+          <p class="text-sm text-center">${t.bio}</p>
+          <a href="user-login.html" class="bg-sky-950 text-white px-4 py-2 mt-2 rounded block text-center hover:bg-sky-800">Book Now</a>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function applyFilters() {
+      const search = searchInput.value.toLowerCase();
+      const spec = filterSpecialty.value;
+      const filtered = trainers.filter(t =>
+        (t.name.toLowerCase().includes(search) || t.specialty.toLowerCase().includes(search)) &&
+        (spec === "" || t.specialty === spec)
+      );
+      renderTrainers(filtered);
+    }
+
+    searchInput.addEventListener("input", applyFilters);
+    filterSpecialty.addEventListener("change", applyFilters);
+
+    loading.style.display = "none";
+    renderTrainers(trainers);
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+[
+    {
+      "id": 1,
+      "name": "Alex Doe",
+      "specialty": "Strength Training",
+      "email": "alex@noorfit.com",
+      "password": "hashedpass1",  
+      "availability": [
+        {"date": "2025-09-20", "time": "10:00 AM"},
+        {"date": "2025-09-22", "time": "02:00 PM"}
+      ],
+      "bio": "Certified trainer with 5+ years in weightlifting."
+    },
+    {
+      "id": 2,
+      "name": "Jamie Lee",
+      "specialty": "Yoga",
+      "email": "jamie@noorfit.com",
+      "password": "hashedpass2",
+      "availability": [
+        {"date": "2025-09-21", "time": "09:00 AM"},
+        {"date": "2025-09-23", "time": "11:00 AM"}
+      ],
+      "bio": "Yoga expert focusing on mindfulness and flexibility."
+    },
+    {
+      "id": 3,
+      "name": "Hussein FHT",
+      "specialty": "Body Builder",
+      "email": "hussein@noorfit.com",
+      "password": "hashedpass3",
+      "availability": [
+        {"date": "2025-09-21", "time": "09:00 AM"},
+        {"date": "2025-09-23", "time": "11:00 PM"}
+      ],
+      "bio": "Body bulder expert focusing on mindfulness and flexibility."
+    },
+    {
+      "id": 4,
+      "name": "Sam Sulek",
+      "specialty": "Body Builder",
+      "email": "sulek@noorfit.com",
+      "password": "hashedpass3",
+      "availability": [
+        {"date": "2025-09-21", "time": "09:00 AM"},
+        {"date": "2025-09-23", "time": "11:00 PM"}
+      ],
+      "bio": "Body bulder expert focusing on mindfulness and flexibility."
+    },
+    {
+      "id": 5,
+      "name": "Arnold Schvezrd",
+      "specialty": "Body Builder",
+      "email": "hussein@noorfit.com",
+      "password": "hashedpass3",
+      "availability": [
+        {"date": "2025-09-21", "time": "09:00 AM"},
+        {"date": "2025-09-23", "time": "11:00 PM"}
+      ],
+      "bio": "Body bulder expert focusing on mindfulness and flexibility."
+    },
+    {
+      "id": 6,
+      "name": "Axad Xudoyarov",
+      "specialty": "Body Builder",
+      "email": "hussein@noorfit.com",
+      "password": "hashedpass3",
+      "availability": [
+        {"date": "2025-09-21", "time": "09:00 AM"},
+        {"date": "2025-09-23", "time": "11:00 PM"}
+      ],
+      "bio": "Body bulder expert focusing on mindfulness and flexibility."
+    },
+    {
+      "id": 7,
+      "name": "Weslay Visars",
+      "specialty": "Body Builder",
+      "email": "hussein@noorfit.com",
+      "password": "hashedpass3",
+      "availability": [
+        {"date": "2025-09-21", "time": "09:00 AM"},
+        {"date": "2025-09-23", "time": "11:00 PM"}
+      ],
+      "bio": "Body bulder expert focusing on mindfulness and flexibility."
+    },
+    {
+      "id": 8,
+      "name": "Hady Choopan",
+      "specialty": "Body Builder",
+      "email": "hussein@noorfit.com",
+      "password": "hashedpass3",
+      "availability": [
+        {"date": "2025-09-21", "time": "09:00 AM"},
+        {"date": "2025-09-23", "time": "11:00 PM"}
+      ],
+      "bio": "Body bulder expert focusing on mindfulness and flexibility."
+    },
+    {
+      "id": 9,
+      "name": "Kevin Revlon",
+      "specialty": "Body Builder",
+      "email": "hussein@noorfit.com",
+      "password": "hashedpass3",
+      "availability": [
+        {"date": "2025-09-21", "time": "09:00 AM"},
+        {"date": "2025-09-23", "time": "11:00 PM"}
+      ],
+      "bio": "Body bulder expert focusing on mindfulness and flexibility."
+    }
+  ]
+

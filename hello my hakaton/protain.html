@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gym Bar — Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .tag {
+      font-size: 0.90rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen text-gray-800 bg-gray-900">
+  <header class="bg-gray-800 text-white p-4 sticky top-0 z-50">
+    <nav class="container mx-auto flex justify-between items-center">
+      <h1 class="text-xl sm:text-2xl font-bold">NoorFit</h1>
+      <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+      <ul id="nav-menu" class="hidden md:flex md:space-x-4 flex-col md:flex-row absolute md:static top-16 left-0 w-full md:w-auto bg-gray-800 md:bg-transparent p-4 md:p-0">
+        <li><a href="./index.html" class="hover:text-green-300 block py-2 md:py-0">Home</a></li>
+        <li><a href="./protain.html" class="hover:text-green-300 block py-2 md:py-0">Sport Goods</a></li>
+        <li><a href="./tereners.html" class="hover:text-green-300 block py-2 md:py-0">Trainers</a></li>
+        <li><a href="./calendar.html" class="hover:text-green-300 block py-2 md:py-0">Calendar</a></li>
+        <li><a href="./client.html" class="hover:text-green-300 block py-2 md:py-0">Client</a></li>
+        <li><a href="./trainer-login.html" class="hover:text-green-300 block py-2 md:py-0">Coach</a></li>
+        <li><a href="./chat.html" class="hover:text-green-300 block py-2 md:py-0">Chat</a></li>
+        <li><a href="./video.html" class="hover:text-green-300 block py-2 md:py-0">Online Videos</a></li>
+        <li><a href="./user-login.html" class="hover:text-green-300 block py-2 md:py-0">User Login</a></li>
+        <li><a href="./trainer-login.html" class="hover:text-green-300 block py-2 md:py-0">Trainer Login</a></li>
+        <li><a href="./user-register.html" class="hover:text-green-300 block py-2 md:py-0">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="max-w-7xl mx-auto p-6">
+    <header class="mb-6">
+      <h1 class="text-3xl font-extrabold text-white">Gym Bar — Supplements & Snacks</h1>
+      <p class="text-white mt-1">Choose categories, add products to the cart, apply promo codes and place an order.</p>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <section class="lg:col-span-3 space-y-6">
+        <div class="bg-white p-4 rounded-xl shadow flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="flex gap-2 flex-wrap items-center">
+            <button data-cat="All" class="filterBtn tag bg-gray-700 text-white font-medium">All</button>
+            <button data-cat="Proteins" class="filterBtn tag bg-gray-200">Proteins</button>
+            <button data-cat="Creatines" class="filterBtn tag bg-gray-200">Creatines</button>
+            <button data-cat="Mineral Water" class="filterBtn tag bg-gray-200">Mineral Water</button>
+            <button data-cat="Energy Bars" class="filterBtn tag bg-gray-200">Energy Bars</button>
+            <button data-cat="Vitamins" class="filterBtn tag bg-gray-200">Vitamins</button>
+            <button data-cat="Snacks" class="filterBtn tag bg-gray-200">Snacks</button>
+          </div>
+          <div class="flex gap-3 items-center">
+            <label class="text-sm text-gray-600">Search</label>
+            <input id="searchInput" type="search" placeholder="search product or tag"
+              class="border rounded-lg px-3 py-1 focus:outline-none focus:ring-2 focus:ring-sky-300" />
+          </div>
+        </div>
+
+        <div id="productsContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        </div>
+      </section>
+      
+
+      <aside class="bg-white p-4 rounded-xl shadow lg:sticky lg:top-6">
+        <h2 class="text-xl font-semibold mb-2">Cart</h2>
+        <div id="cartList" class="space-y-3 max-h-72 overflow-auto mb-3"></div>
+
+        <div class="border-t pt-3 space-y-2">
+          <div class="flex justify-between text-sm"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+          <div class="flex justify-between text-sm"><span>Shipping</span><span id="shipping">$5.00</span></div>
+          <div class="flex justify-between text-sm"><span>Discount</span><span id="discount">-$0.00</span></div>
+          <div class="flex justify-between font-semibold text-lg"><span>Total</span><span id="total">$0.00</span></div>
+        </div>
+
+        <div class="mt-3 space-y-2">
+          <input id="promoInput" placeholder="Promo code (SAVE10 / FREESHIP)"
+            class="w-full border rounded-lg px-3 py-2 focus:outline-none" />
+          <div class="flex gap-2">
+            <button id="applyPromoBtn" class="flex-1 bg-sky-950 hover:bg-sky-800 text-white font-medium py-2 rounded-lg">Apply Promo</button>
+            <button id="clearCartBtn" class="bg-gray-200 text-gray-800 px-3 rounded-lg">Clear</button>
+          </div>
+          <button id="checkoutBtn" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 rounded-lg">Checkout / Order</button>
+        </div>
+        <p class="mt-4 text-xs text-gray-500">All prices are in USD. This demo stores the cart locally in your browser.</p>
+      </aside>
+    </main>
+  </div>
+
+  <div id="checkoutModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white w-full max-w-2xl rounded-xl shadow-lg p-6">
+      <h3 class="text-xl font-semibold mb-3">Checkout — Delivery & Payment</h3>
+      <div class="grid grid-cols-1 gap-3">
+        <input id="addrName" placeholder="Full name" class="border rounded-lg px-3 py-2" />
+        <input id="addrLine" placeholder="Address (street, city)" class="border rounded-lg px-3 py-2" />
+        <input id="addrPhone" placeholder="Phone number" class="border rounded-lg px-3 py-2" />
+        <div class="flex gap-2">
+          <input id="checkoutPromo" placeholder="Promo code (optional)" class="flex-1 border rounded-lg px-3 py-2" />
+          <select id="paymentMethod" class="border rounded-lg px-3 py-2">
+            <option value="card">Card</option>
+            <option value="cash">Cash on delivery</option>
+          </select>
+        </div>
+        <div class="pt-3 border-t">
+          <p class="text-sm text-gray-600">Order summary:</p>
+          <div id="checkoutSummary" class="mt-2 text-sm space-y-1"></div>
+          <div class="flex justify-between font-semibold text-lg mt-2">
+            <span>Total</span><span id="checkoutTotal">$0.00</span>
+          </div>
+        </div>
+        <div class="flex gap-2 mt-4">
+          <button id="placeOrderBtn" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg">Place order</button>
+          <button id="cancelCheckoutBtn" class="bg-gray-200 px-4 rounded-lg">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed right-6 bottom-6 bg-green-600 text-white px-4 py-2 rounded-lg shadow hidden z-50"></div>
+
+
+  <script>
+    const products = [
+      ...Array.from({length:1}, (_,i)=>({
+        id:`pr${i+1}`,
+        name:`Whey Protein ${i+1}`,
+        category:"Proteins",
+        price:40+i,
+        img:"https://images.prom.ua/2726523282_w600_h600_2726523282.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`pr${i+2}`,
+        name:`Whey Protein ${i+2}`,
+        category:"Proteins",
+        price:40+i,
+        img:"https://blb.uz/image/cache/catalog/image/cache/catalog/tovar13/R1_Protein__0000s_0000_Protein_1lb_cookies-800x800.webp"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`pr${i+3}`,
+        name:`Whey Protein ${i+3}`,
+        category:"Proteins",
+        price:40+i,
+        img:"https://powerway.com.ua/upload/iblock/9bc/v52bnmysft2bl6y9cfoe7r7g7g2f1sgh.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`pr${i+4}`,
+        name:`Whey Protein ${i+4}`,
+        category:"Proteins",
+        price:40+i,
+        img:"https://olcha.uz/image/700x700/products/supplier/stores/1/2023-08-30/swFTN1djbxYRVcVI5wDBPyGM2PX1ssKFofqGQVbQb4HU8djuF527XGQtafXz.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`pr${i+5}`,
+        name:`Whey Protein ${i+5}`,
+        category:"Proteins",
+        price:40+i,
+        img:"https://cdn.miproteina.com.co/storage/images/products/whey-pure-2lb.jpg?width=800&height=800"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`pr${i+6}`,
+        name:`Whey Protein ${i+6}`,
+        category:"Proteins",
+        price:40+i,
+        img:"https://www.bloomconcept.com.sg/cdn/shop/files/733739021748_0002_1.jpg?v=1746781214&width=1500"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`pr${i+7}`,
+        name:`Whey Protein ${i+7}`,
+        category:"Proteins",
+        price:40+i,
+        img:"https://product.hstatic.net/200000445557/product/banana_4d2ba202e76549a892bf84813d454b60.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`pr${i+8}`,
+        name:`Whey Protein ${i+8}`,
+        category:"Proteins",
+        price:40+i,
+        img:"https://5.imimg.com/data5/SELLER/Default/2025/1/482903072/UZ/BK/IX/200416141/protein-powder.jpg"
+      })),
+
+
+      // Creatines
+      ...Array.from({length:1}, (_,i)=>({
+        id:`cr${i+1}`,
+        name:`Creatine Monohydrate ${i+1}`,
+        category:"Creatines",
+        price:20+i,
+        img:"https://acrobat24.ru/upload/iblock/506/506c3e31464b6914404bd9791492574d.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`cr${i+2}`,
+        name:`Creatine Monohydrate ${i+2}`,
+        category:"Creatines",
+        price:20+i,
+        img:"https://bodyfit.kz/thumb/2/PGQKCbf5fHBbmVGDp2Ya4Q/r/d/maxler-golden-creatine-300-0.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`cr${i+3}`,
+        name:`Creatine Monohydrate ${i+3}`,
+        category:"Creatines",
+        price:20+i,
+        img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmWE2fntFfJu_eO-RSmYbitojFaRELFajNoH4pQ8Rb71tjBGy8WM1pPHnLz0hTM83tpJg&usqp=CAU"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`cr${i+4}`,
+        name:`Creatine Monohydrate ${i+4}`,
+        category:"Creatines",
+        price:20+i,
+        img:"https://kilosport.net/image/cache/catalog/maxler_creatine500gr_new-1200x800-500x500.png"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`cr${i+5}`,
+        name:`Creatine Monohydrate ${i+5}`,
+        category:"Creatines",
+        price:20+i,
+        img:"https://body-pit.ru/i/product_i/55745_1_s.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`cr${i+6}`,
+        name:`Creatine Monohydrate ${i+6}`,
+        category:"Creatines",
+        price:20+i,
+        img:"https://sportstore.kz/image/cache/catalog/products/00000000001/00000000009/00000000010/00000000257/00000000257-1-resize-300x300.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`cr${i+7}`,
+        name:`Creatine Monohydrate ${i+7}`,
+        category:"Creatines",
+        price:20+i,
+        img:"https://acrobat24.ru/upload/iblock/506/506c3e31464b6914404bd9791492574d.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`cr${i+8}`,
+        name:`Creatine Monohydrate ${i+8}`,
+        category:"Creatines",
+        price:20+i,
+        img:"https://m.media-amazon.com/images/I/61mQAPUdgmL._UF1000,1000_QL80_.jpg"
+      })),
+
+
+      ...Array.from({length:1}, (_,i)=>({
+        id:`mw${i+1}`,
+        name:`Mineral Water Bottle ${i+1}`,
+        category:"Mineral Water",
+        price:2+i*0.5,
+        img:"https://www.hiandbuy.com/media/catalog/product/cache/6f2f6b2693c781f84b4c2168ac848410/e/v/evian-natural-mineral-water-750-ml.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`mw${i+2}`,
+        name:`Mineral Water Bottle ${i+2}`,
+        category:"Mineral Water",
+        price:2+i*0.5,
+        img:"https://i.ebayimg.com/images/g/17QAAOSwjPldkgDz/s-l1200.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`mw${i+3}`,
+        name:`Mineral Water Bottle ${i+3}`,
+        category:"Mineral Water",
+        price:2+i*0.5,
+        img:"https://cdn.mafrservices.com/sys-master-root/ha9/h11/64662370418718/697431_1.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`mw${i+4}`,
+        name:`Mineral Water Bottle ${i+4}`,
+        category:"Mineral Water",
+        price:2+i*0.5,
+        img:"https://asiabrewery.com/cdn/shop/products/SummitStill330ml_800x.png?v=1654569382"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`mw${i+5}`,
+        name:`Mineral Water Bottle ${i+5}`,
+        category:"Mineral Water",
+        price:2+i*0.5,
+        img:"https://www.globalfoodproduct.com/wp-content/uploads/2020/07/5373SP-Sparkling-Mineral-Water-500ml-Pet.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`mw${i+6}`,
+        name:`Mineral Water Bottle ${i+6}`,
+        category:"Mineral Water",
+        price:2+i*0.5,
+        img:"https://arbuz.kz/image/s3/arbuz-kz-products/file_name__853eced2-c44f-42fe-a009-723afbaaf16a-4860019001339_2_jpg.jpg?_c=1746359921"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`mw${i+7}`,
+        name:`Mineral Water Bottle ${i+7}`,
+        category:"Mineral Water",
+        price:2+i*0.5,
+        img:"https://www.balticfoodoxford.co.uk/wp-content/uploads/2024/06/borjomi-sparkling-mineral-water-in-a-glass-bottle-500ml-1-1-1.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`mw${i+8}`,
+        name:`Mineral Water Bottle ${i+8}`,
+        category:"Mineral Water",
+        price:2+i*0.5,
+        img:"https://skylimbeverages.com/wp-content/uploads/2022/10/1-1-1024x853.png"
+      })),
+
+
+      // Energy Bars
+      ...Array.from({length:1}, (_,i)=>({
+        id:`eb${i+1}`,
+        name:`Energy Bar ${i+1}`,
+        category:"Energy Bars",
+        price:3+i*0.2,
+        img:"https://brandadvisor.co.za/wp-content/uploads/2022/11/285435-jungle-energy-bars-peanut-butter-34-1668159488.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`eb${i+2}`,
+        name:`Energy Bar ${i+2}`,
+        category:"Energy Bars",
+        price:3+i*0.2,
+        img:"https://www.squeezy.de/wp-content/uploads/2020/11/Squeezy_Energy_Bar_Sweet_Apple_b-scaled.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`eb${i+3}`,
+        name:`Energy Bar ${i+3}`,
+        category:"Energy Bars",
+        price:3+i*0.2,
+        img:"https://www.fitvyzivarob.cz/fotky/25x-ba-energy-bar-30g-bakalland-223945.png"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`eb${i+4}`,
+        name:`Energy Bar ${i+4}`,
+        category:"Energy Bars",
+        price:3+i*0.2,
+        img:"https://www.zdroweslodycze.pl/8930-large_default/baton-energy-bar-czarna-porzeczka-bezglutenowy-bez-dodatku-cukru-55g-vilgain.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`eb${i+5}`,
+        name:`Energy Bar ${i+5}`,
+        category:"Energy Bars",
+        price:3+i*0.2,
+        img:"https://www.beyondfoodbars.com/cdn/shop/files/1_7fb236a0-5d04-4042-b2b2-08079b224079.png?v=1745599787&width=416"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`eb${i+6}`,
+        name:`Energy Bar ${i+6}`,
+        category:"Energy Bars",
+        price:3+i*0.2,
+        img:"https://runnercart.com/cdn/shop/files/10_b12adef6-f9c7-485e-bcdd-bded12a560c4.jpg?v=1691991095&width=1214"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`eb${i+7}`,
+        name:`Energy Bar ${i+7}`,
+        category:"Energy Bars",
+        price:3+i*0.2,
+        img:"https://www.vitaorganica.shop/kfm/files/prod/Ba_Energy_cranberry_and_orange-Organic-Food_14568.JPG"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`eb${i+8}`,
+        name:`Energy Bar ${i+8}`,
+        category:"Energy Bars",
+        price:3+i*0.2,
+        img:"https://cdn.mafrservices.com/sys-master-root/h36/h97/12618779721758/131941_Main.jpg"
+      })),
+
+
+      ...Array.from({length:1}, (_,i)=>({
+        id:`vt${i+1}`,
+        name:`Vitamin Pack ${i+1}`,
+        category:"Vitamins",
+        price:10+i,
+        img:"https://static.wixstatic.com/media/8fc9bf_87f03caf27b44b198d1565af99e658c6~mv2.jpg/v1/fit/w_500,h_500,q_90/file.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`vt${i+2}`,
+        name:`Vitamin Pack ${i+2}`,
+        category:"Vitamins",
+        price:10+i,
+        img:"https://www.xtr.gr/images/detailed/864/01-198-050-Mulri-Vitamin-100-tabs-web.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`vt${i+3}`,
+        name:`Vitamin Pack ${i+3}`,
+        category:"Vitamins",
+        price:10+i,
+        img:"https://m.media-amazon.com/images/I/71I0IAnRrLL._UF350,350_QL80_.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`vt${i+4}`,
+        name:`Vitamin Pack ${i+4}`,
+        category:"Vitamins",
+        price:10+i,
+        img:"https://powersport.com.ua/image/cache/catalog/produkt/All%20Nutrition/vitaminno-mineralnyj-kompleks-all-nutrition-premium-vitamin-pack-280tab-800x800.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`vt${i+5}`,
+        name:`Vitamin Pack ${i+5}`,
+        category:"Vitamins",
+        price:10+i,
+        img:"https://www.wellvita.co.za/cdn/shop/files/POWER_ADULT_PLUS_Straight_on_web_96edfed8-398b-460f-b4b0-84eecbbe01d2_600x.jpg?v=1724060825"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`vt${i+6}`,
+        name:`Vitamin Pack ${i+6}`,
+        category:"Vitamins",
+        price:10+i,
+        img:"https://www.bbeeaauu.com/cdn/shop/files/2_602605ad-649a-42bf-b53c-094bb88be8cf.jpg?v=1729836853&width=1445"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`vt${i+7}`,
+        name:`Vitamin Pack ${i+7}`,
+        category:"Vitamins",
+        price:10+i,
+        img:"https://cdncloudcart.com/9616/products/images/401/vitamin-pack-9-image_5c3c58e665510_800x800.jpeg?1568099744"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`vt${i+8}`,
+        name:`Vitamin Pack ${i+8}`,
+        category:"Vitamins",
+        price:10+i,
+        img:"https://www.vitatechhealth.com/wp-content/uploads/2022/11/vitatech-mens-pack-thumb-min.png"
+      })),
+
+
+      ...Array.from({length:1}, (_,i)=>({
+        id:`sn${i+1}`,
+        name:`Healthy Snack ${i+1}`,
+        category:"Snacks",
+        price:5+i,
+        img:"https://www.ideafit.com/wp-content/uploads/files/Postworkout%20Snacks-1024x683.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`sn${i+2}`,
+        name:`Healthy Snack ${i+2}`,
+        category:"Snacks",
+        price:5+i,
+        img:"https://i.pinimg.com/736x/1f/5f/27/1f5f273a4260d42329297731e9f8168d.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`sn${i+3}`,
+        name:`Healthy Snack ${i+3}`,
+        category:"Snacks",
+        price:5+i,
+        img:"https://nomz.com/cdn/shop/articles/IMG_2318.jpg?v=1638301034&width=1500"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`sn${i+4}`,
+        name:`Healthy Snack ${i+4}`,
+        category:"Snacks",
+        price:5+i,
+        img:"https://www.tasteofhome.com/wp-content/uploads/2024/12/EXPS_TOHD24_224813_SuzanNajjar_3.jpg?w=700"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`sn${i+5}`,
+        name:`Healthy Snack ${i+5}`,
+        category:"Snacks",
+        price:5+i,
+        img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL9KjRrzE3XVy0Uo6PreFNbjMpXZPVo4dUT5FM7Rxg60btm_Zav9BbaccrkDhEAH-azr4&usqp=CAU"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`sn${i+6}`,
+        name:`Healthy Snack ${i+6}`,
+        category:"Snacks",
+        price:5+i,
+        img:"https://racheldodge.co/wp-content/uploads/2023/07/IMG_2461-1200x1600.jpeg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`sn${i+7}`,
+        name:`Healthy Snack ${i+7}`,
+        category:"Snacks",
+        price:5+i,
+        img:"https://i.pinimg.com/736x/11/57/dc/1157dc69dc34966c8e796896f935723c.jpg"
+      })),
+      ...Array.from({length:1}, (_,i)=>({
+        id:`sn${i+8}`,
+        name:`Healthy Snack ${i+8}`,
+        category:"Snacks",
+        price:5+i,
+        img:"https://elizabethfinchwellness.com/wp-content/uploads/2020/08/healthy-snack-plate.jpg"
+      })),
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("cart_v1")) || {};
+    const SHIPPING = 5.00;
+    let appliedPromo = localStorage.getItem("promo_v1") || null;
+
+    function saveCart() { localStorage.setItem("cart_v1", JSON.stringify(cart)); }
+    function savePromo() { appliedPromo ? localStorage.setItem("promo_v1", appliedPromo) : localStorage.removeItem("promo_v1"); }
+    function formatUSD(n) { return "$" + n.toFixed(2); }
+
+    const productsContainer = document.getElementById("productsContainer");
+    const searchInput = document.getElementById("searchInput");
+    let activeCategory = "All";
+
+    function renderProducts() {
+      const q = searchInput.value.trim().toLowerCase();
+      productsContainer.innerHTML = "";
+      products
+        .filter(p => (activeCategory === "All" || p.category === activeCategory) && (!q || p.name.toLowerCase().includes(q)))
+        .forEach(p => {
+          const card = document.createElement("div");
+          card.className = "bg-white rounded-xl shadow overflow-hidden flex flex-col";
+          card.innerHTML = `
+            <img src="${p.img}" class="w-full h-40 object-cover" />
+            <div class="p-3 flex-1 flex flex-col">
+              <h4 class="font-semibold text-sm mb-1">${p.name}</h4>
+              <div class="mt-auto flex items-center justify-between">
+                <div class="text-lg font-semibold">${formatUSD(p.price)}</div>
+                <button data-id="${p.id}" class="addBtn bg-sky-950 hover:bg-sky-800 text-white text-sm py-1 px-3 rounded-lg">Add</button>
+              </div>
+            </div>`;
+          productsContainer.appendChild(card);
+        });
+      document.querySelectorAll(".addBtn").forEach(btn => btn.addEventListener("click", () => { addToCart(btn.dataset.id); showToast("Added to cart"); }));
+    }
+
+
+    document.querySelectorAll(".filterBtn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".filterBtn").forEach(x => x.classList.replace("bg-sky-950", "bg-gray-200"));
+      b.classList.replace("bg-gray-200", "bg-sky-950");
+      activeCategory = b.dataset.cat;
+      renderProducts();
+    }));
+    searchInput.addEventListener("input", renderProducts);
+
+    const cartList = document.getElementById("cartList");
+    const subtotalEl = document.getElementById("subtotal");
+    const shippingEl = document.getElementById("shipping");
+    const discountEl = document.getElementById("discount");
+    const totalEl = document.getElementById("total");
+
+    function addToCart(id, qty = 1) {
+      cart[id] = (cart[id] || 0) + qty;
+      saveCart();
+      renderCart();
+    }
+
+    function setQty(id, qty) {
+      if (qty <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = qty;
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      delete cart[id];
+      saveCart();
+      renderCart();
+      showToast("Removed from cart");
+    }
+
+    function clearCart() {
+      cart = {};
+      appliedPromo = null;
+      saveCart();
+      savePromo();
+      renderCart();
+    }
+
+    function calcTotals() {
+      const items = Object.keys(cart).map(id => ({ ...products.find(x => x.id === id), qty: cart[id], line: products.find(x => x.id === id).price * cart[id] }));
+      const subtotal = items.reduce((s, i) => s + i.line, 0);
+      let shipping = items.length ? SHIPPING : 0, discount = 0;
+      if (appliedPromo === "SAVE10") discount = subtotal * 0.1;
+      if (appliedPromo === "FREESHIP") shipping = 0;
+      return { items, subtotal, shipping, discount, total: subtotal + shipping - discount };
+    }
+
+    function renderCart() {
+      cartList.innerHTML = "";
+      const { items, subtotal, shipping, discount, total } = calcTotals();
+      if (!items.length) {
+        cartList.innerHTML = "<p class='text-gray-400 text-sm'>Cart is empty</p>";
+      } else {
+        items.forEach(it => {
+          const row = document.createElement("div");
+          row.className = "flex items-center gap-3 py-2 border-b";
+          row.innerHTML = `
+            <img src="${it.img}" class="w-12 h-12 object-cover rounded" />
+            <div class="flex-1">
+              <div class="flex justify-between">
+                <span class="text-sm">${it.name}</span>
+                <span class="text-sm">${formatUSD(it.line)}</span>
+              </div>
+              <div class="flex items-center gap-2 mt-1">
+                <button data-id="${it.id}" class="minusBtn bg-gray-200 text-gray-800 px-2 py-1 rounded">-</button>
+                <span class="text-sm">${it.qty}</span>
+                <button data-id="${it.id}" class="plusBtn bg-gray-200 text-gray-800 px-2 py-1 rounded">+</button>
+                <button data-id="${it.id}" class="removeBtn bg-red-500 text-white text-xs px-2 py-1 rounded">Remove</button>
+              </div>
+            </div>`;
+          cartList.appendChild(row);
+        });
+      }
+      subtotalEl.textContent = formatUSD(subtotal);
+      shippingEl.textContent = formatUSD(shipping);
+      discountEl.textContent = "-" + formatUSD(discount);
+      totalEl.textContent = formatUSD(total);
+
+      document.querySelectorAll(".minusBtn").forEach(btn => btn.addEventListener("click", () => setQty(btn.dataset.id, cart[btn.dataset.id] - 1)));
+      document.querySelectorAll(".plusBtn").forEach(btn => btn.addEventListener("click", () => addToCart(btn.dataset.id, 1)));
+      document.querySelectorAll(".removeBtn").forEach(btn => btn.addEventListener("click", () => removeFromCart(btn.dataset.id)));
+    }
+
+
+    function renderCheckoutSummary() {
+      const { items, subtotal, shipping, discount, total } = calcTotals();
+      const checkoutSummary = document.getElementById("checkoutSummary");
+      checkoutSummary.innerHTML = "";
+      items.forEach(it => {
+        const row = document.createElement("div");
+        row.className = "flex justify-between";
+        row.innerHTML = `<span>${it.name} x${it.qty}</span><span>${formatUSD(it.line)}</span>`;
+        checkoutSummary.appendChild(row);
+      });
+      document.getElementById("checkoutTotal").textContent = formatUSD(total);
+    }
+
+    document.getElementById("applyPromoBtn").onclick = () => {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      if (["SAVE10", "FREESHIP"].includes(code)) {
+        appliedPromo = code;
+        savePromo();
+        renderCart();
+        showToast("Promo applied");
+      } else {
+        showToast("Invalid promo");
+      }
+    };
+
+    document.getElementById("clearCartBtn").onclick = () => {
+      clearCart();
+      showToast("Cart cleared");
+    };
+
+    document.getElementById("checkoutBtn").onclick = () => {
+      document.getElementById("checkoutModal").classList.remove("hidden");
+      renderCheckoutSummary();
+    };
+
+    document.getElementById("placeOrderBtn").onclick = () => {
+      const addrName = document.getElementById("addrName").value.trim();
+      const addrLine = document.getElementById("addrLine").value.trim();
+      const addrPhone = document.getElementById("addrPhone").value.trim();
+      const checkoutPromo = document.getElementById("checkoutPromo").value.trim().toUpperCase();
+
+      if (!addrName || !addrLine || !addrPhone) {
+        showToast("Please fill in all delivery details");
+        return;
+      }
+
+      if (checkoutPromo && ["SAVE10", "FREESHIP"].includes(checkoutPromo)) {
+        appliedPromo = checkoutPromo;
+        savePromo();
+        renderCart();
+        renderCheckoutSummary();
+      } else if (checkoutPromo) {
+        showToast("Invalid promo code");
+        return;
+      }
+
+      showToast("Order placed successfully!");
+      document.getElementById("checkoutModal").classList.add("hidden");
+      clearCart();
+    };
+
+    document.getElementById("cancelCheckoutBtn").onclick = () => {
+      document.getElementById("checkoutModal").classList.add("hidden");
+    };
+
+    const toast = document.getElementById("toast");
+    function showToast(t, ms = 1500) {
+      toast.textContent = t;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), ms);
+    }
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>

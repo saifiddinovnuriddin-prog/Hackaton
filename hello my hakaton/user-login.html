@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoorFit - User Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 font-sans">
+  <!-- Header -->
+  <header class="bg-gray-800 text-white p-4 sticky top-0 z-50">
+    <nav class="container mx-auto flex justify-between items-center">
+      <h1 class="text-xl sm:text-2xl font-bold">NoorFit</h1>
+      <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+      <ul id="nav-menu" class="hidden md:flex md:space-x-4 flex-col md:flex-row absolute md:static top-16 left-0 w-full md:w-auto bg-gray-800 md:bg-transparent p-4 md:p-0">
+        <li><a href="./index.html" class="hover:text-green-300 block py-2 md:py-0">Home</a></li>
+        <li><a href="./protain.html" class="hover:text-green-300 block py-2 md:py-0">Sport Goods</a></li>
+        <li><a href="./tereners.html" class="hover:text-green-300 block py-2 md:py-0">Trainers</a></li>
+        <li><a href="./calendar.html" class="hover:text-green-300 block py-2 md:py-0">Calendar</a></li>
+        <li><a href="./client.html" class="hover:text-green-300 block py-2 md:py-0">Client</a></li>
+        <li><a href="./coach.html" class="hover:text-green-300 block py-2 md:py-0">Coach</a></li>
+        <li><a href="./chat.html" class="hover:text-green-300 block py-2 md:py-0">Chat</a></li>
+        <li><a href="./video.html" class="hover:text-green-300 block py-2 md:py-0">Online Videos</a></li>
+        <li><a href="./user-login.html" class="hover:text-green-300 block py-2 md:py-0">User Login</a></li>
+        <li><a href="./trainer-login.html" class="hover:text-green-300 block py-2 md:py-0">Trainer Login</a></li>
+        <li><a href="./user-register.html" class="hover:text-green-300 block py-2 md:py-0">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Login Form -->
+  <section class="min-h-[calc(100vh-136px)] flex justify-center items-center py-10 px-4">
+    <div class="max-w-md w-full bg-white p-4 sm:p-6 rounded-2xl shadow-lg">
+      <h3 class="text-xl sm:text-2xl font-bold text-gray-600 mb-6 text-center">User Login</h3>
+      <form id="user-login-form" class="space-y-4">
+        <div>
+          <label for="email" class="block text-sm sm:text-base font-medium text-gray-700">Email</label>
+          <input type="email" id="email" placeholder="Enter your email" class="w-full p-2 border rounded text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+        </div>
+        <div>
+          <label for="password" class="block text-sm sm:text-base font-medium text-gray-700">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" class="w-full p-2 border rounded text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+        </div>
+        <button type="submit" onclick="window.location.href='client.html'" class="w-full bg-sky-950 text-white py-2 px-4 rounded hover:bg-sky-800 text-sm sm:text-base transition"><a href="./client.html">Login</a></button>
+        <p id="login-error" class="text-red-500 text-sm text-center mt-2"></p>
+      </form>
+      <p class="text-sm text-center mt-4 text-gray-600">Don't have an account? <a href="./user-register.html" class="text-blue-500 hover:underline">Register</a></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white p-4 text-center">
+    <p>&copy; 2025 NoorFit. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Hamburger menu toggle
+    const menuToggle = document.getElementById("menu-toggle");
+    const navMenu = document.getElementById("nav-menu");
+    menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("hidden");
+    });
+  </script>
+  <script src="./assets/js/utils.js"></script>
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

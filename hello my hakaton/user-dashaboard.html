@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoorFit Gym</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 font-sans">
+  <header class="bg-gray-800 text-white p-4">
+    <nav class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">NoorFit</h1>
+      <ul class="flex space-x-4">
+        <li><a href="./index.html" class="hover:text-green-300 block py-2 md:py-0">Home</a></li>
+        <li><a href="./protain.html" class="hover:text-green-300 block py-2 md:py-0">Sport Goods</a></li>
+        <li><a href="./tereners.html" class="hover:text-green-300 block py-2 md:py-0">Trainers</a></li>
+        <li><a href="./calendar.html" class="hover:text-green-300 block py-2 md:py-0">Calendar</a></li>
+        <li><a href="./client.html" class="hover:text-green-300 block py-2 md:py-0">Client</a></li>
+        <li><a href="./coach.html" class="hover:text-green-300 block py-2 md:py-0">Coach</a></li>
+        <li><a href="./chat.html" class="hover:text-green-300 block py-2 md:py-0">Chat</a></li>
+        <li><a href="./video.html" class="hover:text-green-300 block py-2 md:py-0">Online Videos</a></li>
+        <li><a href="./user-login.html" class="hover:text-green-300 block py-2 md:py-0">User Login</a></li>
+        <li><a href="./trainer-login.html" class="hover:text-green-300 block py-2 md:py-0">Trainer Login</a></li>
+        <li><a href="./user-register.html" class="hover:text-green-300 block py-2 md:py-0">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+    <section class="container mx-auto py-10">
+        <h3 class="text-3xl font-bold mb-6">User Dashboard</h3>
+        <button id="logout" class="bg-red-500 text-white px-4 py-2 mb-4">Logout</button>
+        <div class="flex space-x-4 mb-6">
+            <button class="bg-blue-500 text-white px-4 py-2" onclick="showUserBookings()">My Bookings</button>
+            <button class="bg-green-500 text-white px-4 py-2" onclick="showTrainerBrowser()">Browse Trainers</button>
+            <button class="bg-yellow-500 text-white px-4 py-2" onclick="showUserProfile()">Edit Profile</button>
+        </div>
+        <div id="user-content" class="bg-white p-6 rounded shadow"></div>
+    </section>
+
+    <footer class="bg-gray-800 text-white p-4 text-center">
+        <p>&copy; 2025 NoorFit. All rights reserved.</p>
+    </footer>
+
+    <script src="./assets/js/utils.js"></script>
+    <script src="./assets/js/data.js"></script>
+    <script src="./assets/js/app.js"></script>
+</body>
+</html>
